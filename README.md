@@ -154,21 +154,24 @@ The template configures `probe-rs` as the runner by default.
 
 If you chose to generate OpenOCD configuration:
 
-- Start the OpenOCD Service:
+- Start OpenOCD:
 
    ```bash
    openocd -f openocd.cfg
    ```
 
-- Download and Run the Program:
+- Flash and Run the Program:
 
    ```bash
    openocd -f <project-name>/openocd.cfg
    ```
 
-   *(Note: You may need to modify the runner configuration in `.cargo/config.toml` to adapt to GDB/OpenOCD)*
+   *(Note: You may need to modify the runner configuration in `.cargo/config.toml` to work with GDB/OpenOCD)*
 
 ## FAQ
 
 - **Which chips are supported?**
   Currently, the script supports common STM32 series (F0, F1, F3, F4, F7, G0, G4, H7, L0, L4, U5, etc.). If you encounter an unsupported chip, please check `prehooks.rhai` or manually modify the generated `.cargo/config.toml`.
+
+- **Atomic CAS is required but unavailable?**
+  This may be because the chip does not support atomic CAS. You can replace the `require-cas` feature with `critical-section` or `unsafe-assume-single-core` in `utils/Cargo.toml` to resolve this issue.
