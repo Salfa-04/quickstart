@@ -51,6 +51,8 @@ pub fn sys_init() -> (CorePeripherals, Peripherals) {
         let mut config = Config::default();
         let rcc = &mut config.rcc;
 
+        /* Configure the clock here, with `rcc` */
+
         init(config) // SysClock = xMHz
     };
 
